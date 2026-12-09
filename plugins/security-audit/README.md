@@ -20,6 +20,7 @@ The plugin carries two profiles. The **general** profile derives its coverage fr
 - [What a run writes](#what-a-run-writes)
 - [The report](#the-report)
 - [The RC profile](#the-rc-profile)
+- [Develop](#develop)
 - [Known limitations and deferred work](#known-limitations-and-deferred-work)
 
 ## Install and start
@@ -127,6 +128,33 @@ The RC profile seeds the coverage ledger from the section "Boundaries and their 
 The seed list is a starting point, not a ceiling. Reconnaissance adds units for combinations the seed does not name, and the coverage critic adds any it finds missing. What the RC profile guarantees is that no boundary Delorun claims to protect is left out of the first wave, whatever the budget: the units are ranked so that a budget cut removes depth, not a whole boundary.
 
 Across runs the profile accumulates. A prior ledger carries a confirmed record into a new run only when its source is unchanged; changed source becomes revalidation work; a prior state never suppresses current coverage.
+
+## Develop
+
+Install the plugin's dependencies from its lockfile in this folder, then build it and run its checks:
+
+```sh
+npm ci
+npm run build
+node scripts/check-engine.ts
+node scripts/check-roles.ts
+node scripts/check-delegation.ts
+```
+
+`check-delegation` starts nested harnesses under bubblewrap, so it needs `bwrap` installed.
+
+The typecheck needs Delorun's own packages. The plugin uses `SandboxNetwork` and `SandboxProvider.protectedHome`, which Delorun adds to `@deepseek-ai/dsh-sandbox` and no npm release carries yet. Set up and build a checkout of [Delorun](https://github.com/TwickaS/delorun), then link the plugin's `@deepseek-ai` packages to it and typecheck:
+
+```sh
+# in the Delorun checkout
+node delorun/apps/tools/src/setup-worktree.ts
+pnpm run build:artifacts
+# in this folder
+node ../../scripts/link-delorun.mjs . <path to the Delorun checkout>
+npm run typecheck
+```
+
+`link-delorun.mjs` replaces each `@deepseek-ai` package this `package.json` names with a link to the checkout's package of the same name, and leaves a package the checkout does not have as npm installed it. `npm ci` puts every package back as the lockfile pins it.
 
 ## Known limitations and deferred work
 
