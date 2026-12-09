@@ -42,7 +42,7 @@ No compatible plugins are listed yet.
 | `catalogue/revocations.yml` | Plugin versions to be revoked. Delorun does not read this file yet ([contract C13](https://github.com/TwickaS/delorun/blob/main/delorun/docs/contracts/c13-catalogue-revocation.md)). |
 | `catalogue/entry.schema.json` | The schema an entry must match. |
 | `corpus/` | Exercises that a listed plugin runs for "Tested with Delorun". |
-| `scripts/` | The entry validator and its tests. |
+| `scripts/` | The entry validator, `link-delorun.mjs`, which links a plugin's `@deepseek-ai` packages to a Delorun checkout for a typecheck that needs Delorun's own packages, and their tests. |
 
 ## Licence
 
